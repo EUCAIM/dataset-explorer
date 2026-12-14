@@ -1,16 +1,15 @@
-import React from "react";
 import { useKeycloak } from "@react-keycloak/web";
 import { useNavigate } from "react-router-dom";
 import ProjectAllowedActions from "../../../model/project/ProjectAllowedActions";
-import { FilePlusFill } from "react-bootstrap-icons";
-import { Col, Button } from "react-bootstrap";
+import { Col } from "react-bootstrap";
 import UrlFactory from "../../../service/UrlFactory";
-import { useGetSubprojectsQuery } from "../../../service/singledata-api";
+import { useGetSubprojectsQuery } from "../../../service/api/projects-api";
 import SubprojectAllowedActions from "../../../model/project/SubprojectAllowedActions";
 import Util from "../../../Util";
 import ErrorView from "../../common/ErrorView";
 import LoadingView from "../../common/LoadingView";
 import SubprojectsTable from "./SubprojectsTable";
+import ButtonNew from "../../common/ButtonNew";
 
 interface SubprojectSectionProps {
     projectCode: string;
@@ -40,10 +39,7 @@ export default function SubprojectsSection({projectCode, allowedActionsForTheUse
                         <b>Subprojects: </b>
                         {
                             data?.allowedActionsForTheUser.includes(SubprojectAllowedActions.CREATE)
-                                ?  <Button title="New subproject" variant="link" className="m-0 ms-1 me-1 p-0" 
-                                        onClick={() => {navigate(UrlFactory.subprojectNew(projectCode))}} >
-                                        <FilePlusFill />
-                                    </Button>
+                                ?  <ButtonNew onClick={() => { navigate(UrlFactory.subprojectNew(projectCode)) }} title="New subproject" />
                                 : null
                         } 
                         <div className="ps-4 mt-2">                        

@@ -1,13 +1,12 @@
 import { useKeycloak } from "@react-keycloak/web";
 import SingleDataType from "../../../../../model/SingleDataType";
-import React from "react";
 import LoadingView from "../../../../common/LoadingView";
 import ErrorView from "../../../../common/ErrorView";
 import TagComponent from "../../../../common/tag/TagComponent";
 import GenericFieldEdit from "../../../../common/fieldedit/GenericFieldEdit";
 import SingleDataFactory from "../../../../../api/SingleDataFactory";
 import BodyFactorySpecType from "../../../../../model/BodyFactorySpecType";
-import { useGetSingleDataQuery, usePatchSingleDataMutation } from "../../../../../service/singledata-api";
+import { useGetSingleDataQuery, usePatchSingleDataMutation } from "../../../../../service/api/singledata-api";
 
 interface SingleDataTagsProps {
     singleDataId: string;

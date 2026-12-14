@@ -1,20 +1,20 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { Alert, Col, Container, Image, Row } from "react-bootstrap";
 import ErrorView from "../common/ErrorView";
 import LoadingView from "../common/LoadingView";
 import { useKeycloak } from "@react-keycloak/web";
-import { api, useGetProjectConfigQuery, useGetProjectQuery, usePatchProjectMutation } from "../../service/singledata-api";
+import { projectsApi, useGetProjectConfigQuery, useGetProjectQuery, usePatchProjectMutation } from "../../service/api/projects-api";
 import { Link, useParams } from "react-router-dom";
 import Util from "../../Util";
 import NoLogoAvailable from "../common/NoLogoAvailable";
 import UrlFactory from "../../service/UrlFactory";
 import GenericFieldEdit from "../common/fieldedit/GenericFieldEdit";
 import BodyFactorySpecType from "../../model/BodyFactorySpecType";
-import License from "../../model/License";
+import type License from "../../model/License";
 import ProjectAllowedActions from "../../model/project/ProjectAllowedActions";
 import SubprojectsSection from "./subproject/SubprojectsSection";
 import LogoType from "../../model/project/LogoType";
-import { useSaveProject } from "../../service/common-api-custom";
+import { useSaveProject } from "../../service/api/common-api-custom";
 import { useAppSelector } from "../../service/hooks";
 
 function getDefaultLicense(license: object | string | undefined): License | null {
@@ -61,7 +61,7 @@ function DetailsView({ keycloakReady, showDialog }: DetailsViewProps): JSX.Eleme
         }
     );
     const fulfilledTimeStamp = useAppSelector(
-        (state) => api.endpoints.getProject.select(projectArgs)(state)?.fulfilledTimeStamp
+        (state) => projectsApi.endpoints.getProject.select(projectArgs)(state)?.fulfilledTimeStamp
     );
 
     // const { dataUpdatedAt } = api.endpoints.getProject.useQueryState({token: keycloak.token,
