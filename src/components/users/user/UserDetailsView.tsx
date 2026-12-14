@@ -1,15 +1,15 @@
-import React, { ChangeEvent, useCallback, useEffect, useState } from "react";
+import { type ChangeEvent, useCallback, useEffect, useState } from "react";
 import {  Alert, Button, Col, Container, Form, Row } from "react-bootstrap";
 import { useKeycloak } from "@react-keycloak/web";
 import { useNavigate } from "react-router-dom";
 import LoadingView from "../../common/LoadingView";
 import ErrorView from "../../common/ErrorView";
-import { useGetUserQuery, usePutUserMutation, useGetUserSitesQuery, useGetUserRolesQuery, useGetProjectsQuery } 
-  from "../../../service/singledata-api";
+import {useGetProjectsQuery } from "../../../service/api/projects-api";
+import { useGetUserQuery, usePutUserMutation, useGetUserSitesQuery, useGetUserRolesQuery } from "../../../service/api/users-api";
 import Util from "../../../Util";
 import UrlFactory from "../../../service/UrlFactory";
 import MultiSelect from "../../common/MultiSelect";
-import { UserAttributeGroup, UserAttribute } from "../../../model/user/User";
+import { type UserAttributeGroup, type UserAttribute } from "../../../model/user/User";
 
 interface UserDetailsViewProps {
   showDialog: Function;

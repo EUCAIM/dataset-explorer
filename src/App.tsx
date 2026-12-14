@@ -1,5 +1,5 @@
 
-import React, { useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { Button } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Routes, Route, Navigate, BrowserRouter } from "react-router-dom";
@@ -30,6 +30,7 @@ import SubprojectEditor from "./components/project/subproject/SubprojectEditor";
 import SitesMainView from "./components/site/SitesMainView";
 import SiteCreatorView from "./components/site/SiteCreatorView";
 import NewDataset from "./components/data/datasets/dataset/NewDataset";
+import DatasetTransfersMain from "./components/data/datasets/transfers/DatasetTransfersMain";
 
 interface Dsv {
     tab: string;
@@ -101,8 +102,8 @@ function App({ keycloakReady }: AppProps) {
                     <Route path="/" element={<Navigate to="/datasets" replace />} />
                     <Route path="/fair" element={<FairView />} />
                     <Route path="/support" element={<SupportView />} />
-                    <Route path="/models" element={<ModelsMainView keycloakReady={keycloakReady}
-                        dataManager={dataManager} postMessage={postMessage} />} />
+                    <Route path="/models" element={<ModelsMainView //keycloakReady={keycloakReady} dataManager={dataManager} postMessage={postMessage} 
+                        />} />
                     <Route path="/datasets" element={<DatasetsMainView showDialog={showDialog} keycloakReady={keycloakReady}
                         dataManager={dataManager} postMessage={postMessage} />} />
                     <Route path={UrlFactory.datasetNew()} element={<NewDataset keycloakReady={keycloakReady} />} />
@@ -153,7 +154,7 @@ function App({ keycloakReady }: AppProps) {
                     <Route path={`/users/:username/${UserView.TAB_LOGS}`}
                         element={<UserView showDialog={showDialog} keycloakReady={keycloakReady}
                             postMessage={postMessage} dataManager={dataManager} activeTab={UserView.TAB_LOGS} />} />
-
+                    <Route path={UrlFactory.datasetTransfers()} element={<DatasetTransfersMain keycloakReady={keycloakReady} />} />
                     <Route path="*" element={
                         <main style={{ padding: "1rem" }}>
                             <p>There is nothing here!</p>

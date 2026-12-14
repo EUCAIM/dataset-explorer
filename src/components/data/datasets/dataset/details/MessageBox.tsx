@@ -1,10 +1,11 @@
 import { useKeycloak } from "@react-keycloak/web";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Alert } from "react-bootstrap";
 import { useAppDispatch } from "../../../../../store";
 
-import SingleData from "../../../../../model/SingleData";
-import { api, useGetDatasetCreationStatusQuery } from "../../../../../service/singledata-api";
+import type SingleData from "../../../../../model/SingleData";
+import { useGetDatasetCreationStatusQuery } from "../../../../../service/api/datasets-api";
+import { api } from "../../../../../service/api/api";
 import UrlFactory from "../../../../../service/UrlFactory";
 import SingleDataType from "../../../../../model/SingleDataType";
 import config from "../../../../../service/config";

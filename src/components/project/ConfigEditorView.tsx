@@ -1,5 +1,5 @@
-import React, { SyntheticEvent, useCallback, useEffect, useState } from "react";
-import { useGetProjectConfigQuery, usePutProjectConfigMutation } from "../../service/singledata-api";
+import { type SyntheticEvent, useCallback, useEffect, useState } from "react";
+import { useGetProjectConfigQuery, usePutProjectConfigMutation } from "../../service/api/projects-api";
 import { useKeycloak } from "@react-keycloak/web";
 import ErrorView from "../common/ErrorView";
 import { useNavigate, useParams } from "react-router-dom";
@@ -7,7 +7,7 @@ import {  Button, Form } from "react-bootstrap";
 import LoadingView from "../common/LoadingView";
 import Util from "../../Util";
 import UrlFactory from "../../service/UrlFactory";
-import ProjectConfig from "../../model/project/ProjectConfig";
+import type ProjectConfig from "../../model/project/ProjectConfig";
 import ConfigEditorCommon from "./ConfigEditorCommon";
 
 

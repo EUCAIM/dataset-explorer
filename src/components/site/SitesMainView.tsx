@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import { useCallback } from "react";
 import { Button, Col, Row } from "react-bootstrap";
 import SitesList from "./SitesList";
 import SiteEditor from "./SiteEditor";
@@ -9,7 +9,7 @@ import ErrorView from "../common/ErrorView";
 import LoadingView from "../common/LoadingView";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import UrlFactory from "../../service/UrlFactory";
-import { useGetSitesQuery } from "../../service/site-api";
+import { useGetSitesQuery } from "../../service/api/sites-api";
 import Util from "../../Util";
 
 const SELECTED_PARAM = "selected";
@@ -30,7 +30,7 @@ export default function SitesMainView({keycloakReady}: SitesMainViewProps): JSX.
         token: keycloak.token
         },
         {
-            skip: !keycloak.authenticated
+            skip: !keycloakReady || !keycloak.authenticated
         });
 
     const updSelectedCode = (newCode: string | null) => {
@@ -45,6 +45,7 @@ export default function SitesMainView({keycloakReady}: SitesMainViewProps): JSX.
     const onNew = useCallback(() => {
         navigate(UrlFactory.siteCreator());
     }, [navigate])
+
     if (isError) {
         return  <ErrorView message={Util.getError(error).message} />;
     } else if (isLoading || isFetching) {

@@ -1,12 +1,12 @@
 import SingleDataType from "../../../../../model/SingleDataType";
-import React, { Fragment } from "react";
+import { Fragment } from "react";
 // import DatasetFieldEdit from "../common/DatasetFieldEdit";
-import SingleData from "../../../../../model/SingleData";
+import type SingleData from "../../../../../model/SingleData";
 import SingleDataTypeApiType from "../../../../../model/SingleDataTypeApiType";
 import { Badge } from "react-bootstrap";
 import CollectionMethodType from "../../../../../model/CollectionMethodType";
 import GenericFieldEdit from "../../../../common/fieldedit/GenericFieldEdit";
-import { usePatchSingleDataMutation } from "../../../../../service/singledata-api";
+import { usePatchSingleDataMutation } from "../../../../../service/api/singledata-api";
 import BodyFactorySpecType from "../../../../../model/BodyFactorySpecType";
 import UrlFactory from "../../../../../service/UrlFactory";
 import { Link } from "react-router-dom";
